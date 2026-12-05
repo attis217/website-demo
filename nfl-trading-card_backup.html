@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NFL Trading Cards - Gyűjtemény - Attis217 WebPortálja</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tahoma:wght@400;700&family=Verdana:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Verdana', 'Tahoma', sans-serif;
+            background-color: #d8e2ec;
+            background-image: linear-gradient(to bottom, #b0c4de 0%, #e6eef5 250px, #d8e2ec 100%);
+            color: #1a2530;
+            font-size: 12px;
+        }
+        .portal-box {
+            background-color: #ffffff;
+            border: 1px solid #7092be;
+            border-radius: 4px;
+            box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.15);
+        }
+        .portal-header-silver {
+            background: linear-gradient(to bottom, #f3f5f8 0%, #dbe3ed 50%, #c4d1e0 51%, #dbe3ed 100%);
+            color: #1b355a;
+            font-family: 'Tahoma', sans-serif;
+            font-weight: bold;
+            border-top-left-radius: 3px;
+            border-top-right-radius: 3px;
+            padding: 6px 10px;
+            border-bottom: 1px solid #99aabf;
+        }
+        .y2k-btn {
+            background: linear-gradient(to bottom, #ffffff 0%, #e4edf7 50%, #cbe3e9 51%, #dce7f5 100%);
+            border: 1px solid #486891;
+            border-radius: 3px;
+            color: #0f2b48;
+            font-family: 'Tahoma', sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 1px 2px rgba(0,0,0,0.1);
+            text-decoration: none;
+        }
+        .y2k-btn:hover {
+            background: linear-gradient(to bottom, #fffde6 0%, #ffeb99 50%, #ffd633 51%, #ffe066 100%);
+            border-color: #b38600;
+            color: #4d3800;
+        }
+        /* Lebegő nagyított előnézeti ablak stílusa */
+        #image-preview-popup {
+            position: fixed;
+            display: none;
+            z-index: 9999;
+            pointer-events: none;
+            background-color: #ffffff;
+            border: 2px solid #7092be;
+            border-radius: 6px;
+            padding: 6px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            max-width: 320px;
+        }
+    </style>
+</head>
+<body class="min-h-screen py-6 px-3">
+
+    <!-- FEJLÉC -->
+    <header class="w-full max-w-4xl mx-auto mb-3">
+        <div class="portal-box p-1.5 mb-2 bg-gradient-to-r from-gray-100 to-gray-200 flex flex-wrap justify-between items-center text-[11px] text-gray-700">
+           <div class="flex items-center gap-3">
+                <span class="flex items-center gap-1 font-bold text-blue-900">
+                    <i class="fa-solid fa-globe text-blue-600"></i> <span class="text-xs bg-green-400 text-black px-2 py-0.5 rounded font-bold uppercase tracking-normal">v1.0</span>
+                </span>
+                <span class="text-gray-400">|</span> 
+                <div class="text-blue-600 font-bold">Dátum: <span id="current-date"></span></div>
+                <div class="text-gray-800 font-bold text-[10px]">Host: Local</div>
+            </div>
+        </div>
+
+        <div class="portal-box p-4 mb-3 bg-gradient-to-r from-blue-900 via-blue-700 to-indigo-900 text-white relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1/2 bg-white/10 pointer-events-none"></div>
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 relative z-10">
+                <div>
+                    <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-white drop-shadow-[2px_2px_3px_rgba(0,0,0,0.8)] font-sans">
+                        Attis217 WebPortálja 
+                    </h1>
+                    <p class="text-blue-100 text-xs mt-1 font-sans">
+                        Hobbijaim, gyűjteményeim és jegyzeteim: Motorok • GI Joe • LEGO • NFL Cards • Linux
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="w-full max-w-4xl mx-auto flex flex-col gap-3">
+        
+        <!-- VISSZA GOMB -->
+        <div>
+            <a href="index.html" onclick="history.back(); return false;" class="y2k-btn px-3 py-1.5 text-xs inline-flex items-center gap-1">
+                &laquo; Vissza
+            </a>
+        </div>
+
+        <!-- CIKK ÉS GALÉRIA DOBOZ -->
+        <article class="portal-box p-4 bg-white">
+            
+            <div class="portal-header-silver flex justify-between items-center mb-3">
+                <h1 class="text-sm font-bold text-blue-950 flex items-center gap-2">
+                    <i class="fa-solid fa-id-card text-blue-600"></i> NFL Trading Cards - Gyűjtemény
+                </h1>
+                <span class="text-[11px] text-gray-600" id="card-counter">Összesen:  kártya</span>
+            </div>
+
+            <p class="text-gray-700 mb-4">
+                Itt található az NFL gyűjtőkártya kollekcióm. A képekre víve az egeret azonnal megjelenik a nagyított előnézet!
+            </p>
+
+            <!-- KÉPES GALÉRIA RÁCS (CSS GRID) -->
+            <div id="card-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 pt-2 border-t border-gray-200">
+
+                <!-- KÁRTYA 1 -->
+                <!--<div onmouseenter="showPreview('https://via.placeholder.com/300x420?text=Patrick+Mahomes', 'Patrick Mahomes (Panini 2020)')" 
+                     onmousemove="movePreview(event)" 
+                     onmouseleave="hidePreview()"
+                     class="portal-box p-2 bg-gray-50 hover:bg-yellow-50 hover:border-blue-500 transition-all flex flex-col items-center justify-between text-center group cursor-pointer">
+                    <div class="w-full h-44 bg-white border border-gray-300 rounded p-1 flex justify-center items-center overflow-hidden mb-1.5 shadow-inner">
+                        <img src="https://via.placeholder.com/150x210?text=Mahomes" alt="Patrick Mahomes" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-200">
+                    </div>
+                    <div class="font-bold text-[11px] text-blue-950 group-hover:text-blue-700 leading-tight">Patrick Mahomes</div>
+                    <span class="text-[10px] text-gray-500 mt-1">Panini 2020</span>
+                </div>
+            -->
+                <!-- A rács, ahová a képek automatikusan érkeznek -->
+<div id="card-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 pt-2 border-t border-gray-200">
+    <!-- Ide tölti be a szkript a kártyákat automatikusan! -->
+</div>
+<!-- FELUGRÓ KÉP POPUP ELEMENT -->
+    <div id="image-preview-popup">
+        <img id="preview-img" src="" alt="Preview" class="max-w-full max-h-[300px] object-contain rounded border border-gray-200">
+        <div id="preview-title" class="font-bold text-center text-xs text-blue-950 mt-1 pt-1 border-t border-gray-200"></div>
+    </div>
+
+
+<script>
+    // 1. ITT CSAK MEGADD A KÉPEK FÁJLNEVÉT ÉS ADATAIT
+    // (A képeket belepakolod az "images" nevű mappába)
+    const myCards = [
+        { file: "kupp1.jpg", name: "Cooper Kupp", info: "2019 Luminance /49", link: "nfl/kupp1.jpg" },
+        { file: "kupp2.jpg", name: "Cooper Kupp", info: "2020 Absolute", link: "nfl/kupp2.jpg" },
+        { file: "kupp3.jpg", name: "Cooper Kupp", info: "2018 Limited Limitless Materials /50", link:"nfl/kupp3.jpg" },
+        { file: "donald1.jpg", name: "Aaron Donald", info: "2014 Elite /199", link: "nfl/donald1.jpg" },
+        { file: "donald2.jpg", name: "Aaron Donald", info: "2019 Immaculate Emerald /20", link: "nfl/donald2.jpg" },
+        { file: "donald3.jpg", name: "Aaron Donald", info: "2020 Absolute", link: "nfl/donald3.jpg" },
+        { file: "donald4.jpg", name: "Aaron Donald", info: "2018 Absolute Spectrum Red /100", link: "nfl/donald4.jpg" },
+        { file: "goff1.jpg", name: "Jared Goff", info: "2016 Playbook Rookie Jumbo Booklet /149", link: "nfl/goff1.jpg" },
+        { file: "goff2.jpg", name: "Jared Goff", info: "2019 Unparalelled", link: "nfl/goff2.jpg" },
+        { file: "goff3.jpg", name: "Jared Goff", info: "2020 Absolute", link: "nfl/goff3.jpg" },
+        { file: "goff4.jpg", name: "Jared Goff", info: "2020 Absolute Green", link: "nfl/goff4.jpg" },
+        { file: "marino.jpg", name: "Dan Marino", info: "2016 Immaculate Base /99", link: "nfl/marino.jpg" },
+        
+    ];
+
+    const cardGrid = document.getElementById('card-grid');
+    const cardCounter = document.getElementById('card-counter');
+
+    // 2. AUTOMATIKUS GENERÁLÁS
+    function renderCards() {
+        cardGrid.innerHTML = ""; // Alaphelyzet
+        
+        myCards.forEach(card => {
+            const imagePath = `nfl/${card.file}`;
+
+            const cardDiv = document.createElement('a');
+            cardDiv.href = card.link;
+            cardDiv.target = "_blank";
+            
+            
+            // Lebegő nagyító események összekötése
+            cardDiv.onmouseenter = () => showPreview(imagePath, `${card.name} (${card.info})`);
+            cardDiv.onmousemove = (e) => movePreview(e);
+            cardDiv.onmouseleave = () => hidePreview();
+            
+            cardDiv.className = 'portal-box p-2 bg-gray-50 hover:bg-yellow-50 hover:border-blue-500 transition-all flex flex-col items-center justify-between text-center group cursor-pointer';
+
+            cardDiv.innerHTML = `
+                <div class="w-full h-44 bg-white border border-gray-300 rounded p-1 flex justify-center items-center overflow-hidden mb-1.5 shadow-inner">
+                    <img src="${imagePath}" alt="${card.name}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-200" onerror="this.src='https://via.placeholder.com/150?text=Nincs+kep'">
+                </div>
+                <div class="font-bold text-[11px] text-blue-950 group-hover:text-blue-700 leading-tight">${card.name}</div>
+                <span class="text-[10px] text-gray-500 mt-1">${card.info}</span>
+            `;
+
+            cardGrid.appendChild(cardDiv);
+        });
+        
+        
+
+        cardCounter.textContent = `Összesen: ${myCards.length} kártya`;
+    }
+
+    // Oldal betöltésekor lefut
+    document.addEventListener("DOMContentLoaded", renderCards);
+    const popup = document.getElementById('image-preview-popup');
+        const previewImg = document.getElementById('preview-img');
+        const previewTitle = document.getElementById('preview-title');
+
+        function showPreview(imgSrc, title) {
+            previewImg.src = imgSrc;
+            previewImg.onerror = function() {
+                this.src = 'https://via.placeholder.com/300?text=' + encodeURIComponent(title);
+            };
+            previewTitle.textContent = title;
+            popup.style.display = 'block';
+        }
+
+        function movePreview(event) {
+            const offsetX = 20;
+            const offsetY = 20;
+            
+            let posX = event.clientX + offsetX;
+            let posY = event.clientY + offsetY;
+
+            // Ha a felugró ablak kilógna a képernyő jobb szélén
+            if (posX + 320 > window.innerWidth) {
+                posX = event.clientX - 330;
+            }
+
+            // Ha a felugró ablak kilógna a képernyő alján
+            if (posY + 320 > window.innerHeight) {
+                posY = event.clientY - 330;
+            }
+
+            popup.style.left = posX + 'px';
+            popup.style.top = posY + 'px';
+        }
+
+        function hidePreview() {
+            popup.style.display = 'none';
+        }
+
+    
+</script>
+                
+
+            </div>
+
+            <!-- LÁBLÉC TARTALOM A CIKKBEN -->
+            <div class="mt-4 pt-3 border-t text-[11px] text-gray-500 flex justify-between items-center">
+                <span>Kategória: <strong>NFL Cards</strong> | Szerző: <strong>Attis217</strong></span>
+                
+            </div>
+
+        </article>
+
+        <!-- LÁBLÉC -->
+        <footer class="text-center text-xs text-gray-600 py-2">
+            <p>© 2026 Attis217 WebPortálja | Minden jog fenntartva!</p>
+        </footer>
+
+    </div>
+
+
+   
+</body>
+</html>

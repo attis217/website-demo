@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Utazás & Túrák - Attis217 WebPortálja</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tahoma:wght@400;700&family=Verdana:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Verdana', 'Tahoma', sans-serif;
+            background-color: #d8e2ec;
+            background-image: linear-gradient(to bottom, #b0c4de 0%, #e6eef5 250px, #d8e2ec 100%);
+            color: #1a2530;
+            font-size: 12px;
+        }
+        .portal-box {
+            background-color: #ffffff;
+            border: 1px solid #7092be;
+            border-radius: 4px;
+            box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.15);
+        }
+        .portal-header-silver {
+            background: linear-gradient(to bottom, #f3f5f8 0%, #dbe3ed 50%, #c4d1e0 51%, #dbe3ed 100%);
+            color: #1b355a;
+            font-family: 'Tahoma', sans-serif;
+            font-weight: bold;
+            border-top-left-radius: 3px;
+            border-top-right-radius: 3px;
+            padding: 6px 10px;
+            border-bottom: 1px solid #99aabf;
+        }
+        .y2k-btn {
+            background: linear-gradient(to bottom, #ffffff 0%, #e4edf7 50%, #cbe3e9 51%, #dce7f5 100%);
+            border: 1px solid #486891;
+            border-radius: 3px;
+            color: #0f2b48;
+            font-family: 'Tahoma', sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 1px 2px rgba(0,0,0,0.1);
+        }
+        .y2k-btn:hover {
+            background: linear-gradient(to bottom, #fffde6 0%, #ffeb99 50%, #ffd633 51%, #ffe066 100%);
+            border-color: #b38600;
+            color: #4d3800;
+        }
+        /* Lebegő nagyított előnézeti ablak stílusa */
+        #image-preview-popup {
+            position: fixed;
+            display: none;
+            z-index: 9999;
+            pointer-events: none;
+            background-color: #ffffff;
+            border: 2px solid #7092be;
+            border-radius: 6px;
+            padding: 6px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            max-width: 520px;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen py-6 px-3">
+
+    <!-- FEJLÉC -->
+    <header class="w-full max-w-4xl mx-auto pt-1 mb-3">
+        <div class="portal-box p-1.5 mb-2 bg-gradient-to-r from-gray-100 to-gray-200 flex flex-wrap justify-between items-center text-[11px] text-gray-700">
+           <div class="flex items-center gap-3">
+                <span class="flex items-center gap-1 font-bold text-blue-900">
+                    <i class="fa-solid fa-globe text-blue-600"></i> <span class="text-xs bg-green-400 text-black px-2 py-0.5 rounded font-bold uppercase tracking-normal">v1.0</span>
+                </span>
+                <span class="text-gray-400">|</span> 
+                <div class="text-blue-600 font-bold">Dátum: <span id="current-date">2026.10.07</span></div>
+                <div class="text-gray-800 font-bold text-[10px]">Host: Local</div>
+            </div>
+        </div>
+
+        <div class="portal-box p-4 bg-gradient-to-r from-blue-900 via-blue-700 to-indigo-900 text-white relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1/2 bg-white/10 pointer-events-none"></div>
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 relative z-10">
+                <div>
+                    <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-white drop-shadow-[2px_2px_3px_rgba(0,0,0,0.8)] font-sans">
+                        Attis217 WebPortálja 
+                    </h1>
+                    <p class="text-blue-100 text-xs mt-1 font-sans">
+                        Hobbijaim, gyűjteményeim és jegyzeteim: Motorok • Utazás • LEGO • NFL Cards • Linux
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="w-full max-w-4xl mx-auto flex flex-col gap-3">
+        
+        <!-- VISSZA GOMB -->
+        <div>
+            <a href="../index.html" onclick="history.back(); return false;" class="y2k-btn px-3 py-1.5 text-xs inline-flex items-center gap-1">
+                 &laquo; Vissza a főoldalra
+            </a>
+        </div>
+
+        <!-- UTAZÁSI CIKK DOBOZ -->
+        <article class="portal-box overflow-hidden">
+            <div class="portal-header-silver flex justify-between items-center">
+                <span><i class="fa-solid fa-compass text-blue-700 mr-1"></i> Utazási Élménybeszámoló & Túraútvonal</span>
+                <span class="text-[10px] text-gray-600 font-normal">2026. július 11.</span>
+            </div>
+
+            <div class="p-4 space-y-4">
+
+                <!-- CIKK CÍME ÉS ÖSSZEFOGLALÓ -->
+                <div>
+                    <h2 class="text-xl font-bold text-blue-950 border-b pb-1 mb-2">
+                        Motoros túra Szlovákiában 
+                    </h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        Egy napos gurulás Szlovákiában bérelt motorral.
+                    </p>
+                </div>
+
+                <!-- GYORS INFÓK / TÚRA ADATOK -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2 bg-blue-50 p-2.5 rounded border border-blue-200 text-center text-[11px]">
+                    <div>
+                        <span class="block font-bold text-blue-900"><i class="fa-solid fa-route"></i> Távolság</span>
+                        <span>330 km</span>
+                    </div>
+                    <div>
+                        <span class="block font-bold text-blue-900"><i class="fa-solid fa-clock"></i> Időtartam</span>
+                        <span>kb. 6 óra</span>
+                    </div>
+                    <div>
+                        <span class="block font-bold text-blue-900"><i class="fa-solid fa-gauge-high"></i> Nehézség</span>
+                        <span>Közepes</span>
+                    </div>
+                    <div>
+                        <span class="block font-bold text-blue-900"><i class="fa-solid fa-motorcycle"></i> Jármű</span>
+                        <span>Túramotor</span>
+                    </div>
+                </div>
+
+                <!-- KÉPGALÉRIA -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
+
+                    <h3 class="font-bold text-blue-900 text-sm border-b pb-1">
+                        <i class="fa-solid fa-camera mr-1"></i> Fotók az útról
+                    </h3>
+                        <div onmouseenter="showPreview('motoros_tura/foto1.jpg', '1. Fotó - Szlovák túra')" 
+                             onmousemove="movePreview(event)" 
+                             onmouseleave="hidePreview()"
+                             class="border p-1 bg-gray-50 rounded flex justify-center items-center overflow-hidden">
+                            <img src="motoros_tura/foto1.jpg" alt="foto" class="h-80 object-cover rounded mb-1">
+                        </div>
+
+                        <div onmouseenter="showPreview('motoros_tura/foto2.jpeg', '2. Fotó - Szlovák túra')" 
+                             onmousemove="movePreview(event)" 
+                             onmouseleave="hidePreview()"                        
+                             class="border p-1 bg-gray-50 rounded flex justify-center items-center overflow-hidden">
+                            <img src="motoros_tura/foto2.jpeg" alt="foto" class=" h-80 object-cover rounded mb-1">
+                            
+                        </div>
+                        <div onmouseenter="showPreview('motoros_tura/foto3.jpg', '3. Fotó - Szlovák túra')" 
+                             onmousemove="movePreview(event)" 
+                             onmouseleave="hidePreview()"  
+                             class="border p-1 bg-gray-50 rounded flex justify-center items-center overflow-hidden">
+                            <img src="motoros_tura/foto3.jpg" alt="foto" class=" h-80 object-cover rounded mb-1">
+                            
+                        </div>
+                        <div onmouseenter="showPreview('motoros_tura/foto4.jpeg', '4. Fotó - Szlovák túra')" 
+                             onmousemove="movePreview(event)" 
+                             onmouseleave="hidePreview()" 
+                        class="border p-1 bg-gray-50 rounded flex justify-center items-center overflow-hidden">
+                            <img src="motoros_tura/foto4.jpeg" alt="foto" class=" h-80 object-cover rounded mb-1">
+                            
+                        </div>
+                        <div onmouseenter="showPreview('motoros_tura/foto5.jpeg', '5. Fotó - Szlovák túra')" 
+                             onmousemove="movePreview(event)" 
+                             onmouseleave="hidePreview()"  
+                        class="border p-1 bg-gray-50 rounded flex justify-center items-center overflow-hidden">
+                            <img src="motoros_tura/foto5.jpeg" alt="foto" class=" h-80 object-cover rounded mb-1">
+                            
+                        </div>
+                        <div onmouseenter="showPreview('motoros_tura/foto6.jpeg', '6. Fotó - Szlovák túra')" 
+                             onmousemove="movePreview(event)" 
+                             onmouseleave="hidePreview()"  
+                        class="border p-1 bg-gray-50 rounded flex justify-center items-center overflow-hidden">
+                            <img src="motoros_tura/foto6.jpeg" alt="foto" class=" h-80 object-cover rounded mb-1">
+                            
+                        </div>
+                        <div onmouseenter="showPreview('motoros_tura/foto7.jpeg', '7. Fotó - Szlovák túra')" 
+                             onmousemove="movePreview(event)" 
+                             onmouseleave="hidePreview()" 
+                         class="border p-1 bg-gray-50 rounded flex justify-center items-center overflow-hidden">
+                            <img src="motoros_tura/foto7.jpeg" alt="foto" class=" h-80 object-cover rounded mb-1">
+                            
+                        </div>
+                        <div onmouseenter="showPreview('motoros_tura/foto8.jpg', '8. Fotó - Szlovák túra')" 
+                             onmousemove="movePreview(event)" 
+                             onmouseleave="hidePreview()"  
+                        class="border p-1 bg-gray-50 rounded flex justify-center items-center overflow-hidden">
+                            <img src="motoros_tura/foto8.jpg" alt="foto" class=" h-80 object-cover rounded mb-1">
+                            
+                        </div>
+                        <div onmouseenter="showPreview('motoros_tura/foto9.jpg', '9. Fotó - Szlovák túra')" 
+                             onmousemove="movePreview(event)" 
+                             onmouseleave="hidePreview()"  
+                        class="border p-1 bg-gray-50 rounded flex justify-center items-center overflow-hidden">
+                            <img src="motoros_tura/foto9.jpg" alt="foto" class=" h-80 object-cover rounded mb-1">
+                            
+                        </div>
+                        <div onmouseenter="showPreview('motoros_tura/foto10.jpg', '10. Fotó - Szlovák túra')" 
+                             onmousemove="movePreview(event)" 
+                             onmouseleave="hidePreview()"  
+                        class="border p-1 bg-gray-50 rounded flex justify-center items-center overflow-hidden">
+                            <img src="motoros_tura/foto10.jpg" alt="foto" class=" h-80 object-cover rounded mb-1">
+                            
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DETRÁLIS ÚTVONAL LEÍRÁS -->
+                <div class="space-y-3">
+                    <h3 class="font-bold text-blue-900 text-sm border-b pb-1">
+                        <i class="fa-solid fa-map-signs mr-3"></i> Részletes Útvonal
+                    </h3>
+                    <ol class="list-decimal list-inside space-y-3 text-gray-700 pl-1">
+                        <li><strong>Pilisszántó &rarr; Esztergom:</strong> tankolás és pihenés</li>
+                        <li><strong>Esztergom &rarr; Selmecbánya(SK):</strong> pihenés és fagyizás</li>
+                        <li><strong>Selmecbánya(SK) &rarr; Pilisszántó:</strong> hazaérkezés.</li>
+                        
+                    </ol>
+                </div>
+
+                <!-- TÉRKÉP BEÁGYAZÁS -->
+                <!--
+                    <div class="space-y-2">
+                    <h3 class="font-bold text-blue-900 text-sm border-b pb-1">
+                        <i class="fa-solid fa-map-location-dot mr-1"></i> Térkép
+                    </h3>
+                    <div class="border rounded overflow-hidden shadow-inner h-64 bg-gray-100">
+                        -->
+                        <!-- OpenStreetMap beágyazási példa (lecserélhető Google Maps iframe-re is) -->
+                        <!--
+                        <iframe 
+                            width="100%" 
+                            height="100%" 
+                            frameborder="0" 
+                            scrolling="no" 
+                            marginheight="0" 
+                            marginwidth="0" 
+                            src="https://www.openstreetmap.org/export/embed.html?bbox=18.9000%2C47.6000%2C19.1000%2C47.8000&amp;layer=mapnik">
+                        </iframe>
+                    </div>
+                    <p class="text-[10px] text-gray-500 italic">Tipp: A térképet nagyíthatod vagy lecserélheted saját Google Maps kódra is.</p>
+                </div>-->
+
+                <!-- TIPPEK DOBOZ -->
+                <!--<div class="bg-yellow-50 border-l-4 border-yellow-400 p-3 text-gray-700 text-[11px]">
+                    <p class="font-bold text-yellow-900 mb-1"><i class="fa-solid fa-lightbulb"></i> Hasznos tippek az úthoz:</p>
+                    <ul class="list-disc list-inside space-y-0.5">
+                        <li>Hétvégén nagy lehet a forgalom a 11-es úton, érdemes korán indulni.</li>
+                        <li>A Visegrádi Várnál a parkolás fizetős, de a kilátás kárpótol érte.</li>
+                    </ul>
+                </div>-->
+
+                <!-- CIKK LÁBLÉC -->
+                <div class="pt-3 border-t text-[11px] text-gray-500 flex justify-between items-center">
+                    <span>Kategória: <a href="#" class="text-blue-700 hover:underline">Utazás & Túrák</a> | Szerző: Attis217</span>
+                    <span class="space-x-2">
+                        <i class="fa-solid fa-tag text-gray-400"></i>
+                        <span class="bg-gray-200 px-1.5 py-0.5 rounded text-[10px]">Motor</span>
+                        <span class="bg-gray-200 px-1.5 py-0.5 rounded text-[10px]">Szlovákia</span>
+                    </span>
+                </div>
+
+            </div>
+        </article>
+
+   
+
+        <!-- LÁBLÉC -->
+        <footer class="text-center text-xs text-gray-600 py-2">
+            <p>© 2026 Attis217 WebPortálja</p>
+        </footer>
+
+     <!-- FELUGRÓ KÉP POPUP ELEMENT -->
+    <div id="image-preview-popup">
+        <img id="preview-img" src="" alt="Preview" class="max-w-full max-h-[500px] object-contain rounded border border-gray-200">
+        <div id="preview-title" class="font-bold text-center text-xs text-blue-950 mt-1 pt-1 border-t border-gray-200"></div>
+    </div>
+
+    </div>
+
+    <script>
+        
+        const popup = document.getElementById('image-preview-popup');
+        const previewImg = document.getElementById('preview-img');
+        const previewTitle = document.getElementById('preview-title');
+
+        function showPreview(imgSrc, title) {
+            previewImg.src = imgSrc;
+            previewImg.onerror = function() {
+                this.src = 'https://via.placeholder.com/300?text=' + encodeURIComponent(title);
+            };
+            previewTitle.textContent = title;
+            popup.style.display = 'block';
+        }
+
+        function movePreview(event) {
+            const offsetX = 20;
+            const offsetY = 20;
+            
+            let posX = event.clientX + offsetX;
+            let posY = event.clientY + offsetY;
+
+            // Ha a felugró ablak kilógna a képernyő jobb szélén
+            if (posX + 320 > window.innerWidth) {
+                posX = event.clientX - 330;
+            }
+
+            // Ha a felugró ablak kilógna a képernyő alján
+            if (posY + 320 > window.innerHeight) {
+                posY = event.clientY - 330;
+            }
+
+            popup.style.left = posX + 'px';
+            popup.style.top = posY + 'px';
+        }
+
+        function hidePreview() {
+            popup.style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>

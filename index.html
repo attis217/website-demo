@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A217</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tahoma:wght@400;700&family=Verdana:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Verdana', 'Tahoma', sans-serif;
+            background-color: #d8e2ec;
+            background-image: 
+                linear-gradient(to bottom, #b0c4de 0%, #e6eef5 250px, #d8e2ec 100%);
+            color: #1a2530;
+            font-size: 12px;
+        }
+
+        .portal-box {
+            background-color: #ffffff;
+            border: 1px solid #7092be;
+            border-radius: 4px;
+            box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        .portal-header {
+            background: linear-gradient(to bottom, #4f82c2 0%, #225399 50%, #153c75 51%, #2b68b8 100%);
+            color: #ffffff;
+            font-family: 'Tahoma', sans-serif;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+            border-top-left-radius: 3px;
+            border-top-right-radius: 3px;
+            padding: 5px 10px;
+            border-bottom: 1px solid #102a52;
+        }
+
+        .portal-header-silver {
+            background: linear-gradient(to bottom, #f3f5f8 0%, #dbe3ed 50%, #c4d1e0 51%, #dbe3ed 100%);
+            color: #1b355a;
+            font-family: 'Tahoma', sans-serif;
+            font-weight: bold;
+            border-top-left-radius: 3px;
+            border-top-right-radius: 3px;
+            padding: 4px 8px;
+            border-bottom: 1px solid #99aabf;
+        }
+
+        .y2k-btn {
+            background: linear-gradient(to bottom, #ffffff 0%, #e4edf7 50%, #cbe3e9 51%, #dce7f5 100%);
+            border: 1px solid #486891;
+            border-radius: 3px;
+            color: #0f2b48;
+            font-family: 'Tahoma', sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 1px 2px rgba(0,0,0,0.1);
+            transition: all 0.1s ease;
+        }
+
+        .y2k-btn:hover {
+            background: linear-gradient(to bottom, #fffde6 0%, #ffeb99 50%, #ffd633 51%, #ffe066 100%);
+            border-color: #b38600;
+            color: #4d3800;
+        }
+
+        .y2k-btn-active {
+            background: linear-gradient(to bottom, #3366cc 0%, #1a4cce 50%, #123bb0 51%, #285bd4 100%) !important;
+            color: #ffffff !important;
+            border-color: #0a257a !important;
+            text-shadow: 1px 1px 1px #000;
+        }
+
+        .y2k-input {
+            background-color: #ffffff;
+            border: 1px solid #7f9db9;
+            padding: 4px 6px;
+            font-family: 'Verdana', sans-serif;
+            font-size: 11px;
+            border-radius: 2px;
+            outline: none;
+        }
+
+        .y2k-input:focus {
+            border-color: #2b68b8;
+            box-shadow: 0 0 3px rgba(43, 104, 184, 0.5);
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-10">
+
+    <header class="w-full max-w-6xl mx-auto pt-3 px-3">
+        <div class="portal-box p-1.5 mb-2 bg-gradient-to-r from-gray-100 to-gray-200 flex flex-wrap justify-between items-center text-[11px] text-gray-700">
+           <div class="flex items-center gap-3">
+                <span class="flex items-center gap-1 font-bold text-blue-900">
+                    <i class="fa-solid fa-globe text-blue-600"></i> <span class="text-xs bg-green-400 text-black px-2 py-0.5 rounded font-bold uppercase tracking-normal">v1.0</span>
+                </span>
+                <span class="text-gray-400">|</span> <div class="text-blue-600 font-bold">Dátum: <span id="current-date"></span></div><div class="text-gray-800 font-bold text-[10px]">Host: Local</div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="toggleAdminPanel()" class="y2k-btn px-2 py-0.5 text-[11px] text-red-800 flex items-center gap-1">
+                    <i class="fa-solid fa-gear text-red-600"></i> Adminisztráció / CMS
+                </button>
+            </div>
+        </div>
+
+        <div class="portal-box p-4 mb-3 bg-gradient-to-r from-blue-900 via-blue-700 to-indigo-900 text-white relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1/2 bg-white/10 pointer-events-none"></div>
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 relative z-10">
+                <div>
+                    <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-white drop-shadow-[2px_2px_3px_rgba(0,0,0,0.8)] font-sans">
+                        Attis217 WebPortálja 
+                    </h1>
+                    <p class="text-blue-100 text-xs mt-1 font-sans">
+                        Hobbijaim, gyűjteményeim és jegyzeteim: Motorok • GI Joe • LEGO • NFL Cards • Linux
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="w-full max-w-6xl mx-auto px-3 grid grid-cols-1 md:grid-cols-4 gap-3">
+        <aside class="md:col-span-1 flex flex-col gap-3">
+            <div class="portal-box">
+                <div class="portal-header flex justify-between items-center">
+                    <span><i class="fa-solid fa-list-ul mr-1"></i> MENÜPONTOK</span>
+                </div>
+                <nav id="category-menu" class="p-1.5 flex flex-col gap-1 bg-gray-50">
+                    <!-- Dinamikus Menü gombok -->
+                </nav>
+            </div>
+
+            <div class="portal-box">
+                <div class="portal-header-silver flex items-center gap-1">
+                    <i class="fa-solid fa-magnifying-glass text-blue-700"></i> Keresés az oldalon
+                </div>
+                <div class="p-2 bg-white flex flex-col gap-1.5">
+                    <input type="text" id="search-input" oninput="handleSearch()" placeholder="Kulcsszó megadása..." class="y2k-input w-full">
+                    <div class="text-[10px] text-gray-500">Cikkek és tartalom keresése</div>
+                </div>
+            </div>
+        </aside>
+
+        <section class="md:col-span-3 flex flex-col gap-3">
+            <div id="admin-panel" class="portal-box hidden bg-yellow-50 border-2 border-red-500 p-3">
+                <div class="portal-header bg-gradient-to-r from-red-800 to-red-600 flex justify-between items-center mb-3">
+                    <span><i class="fa-solid fa-sliders"></i> ADMINISZTRÁCIÓS FELÜLET</span>
+                    <button onclick="toggleAdminPanel()" class="text-xs bg-white text-black px-1.5 py-0.5 rounded font-bold">✕ Bezárás</button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div class="bg-white p-2.5 border border-gray-300 rounded">
+                        <h3 class="font-bold text-xs text-blue-900 border-b border-gray-300 pb-1 mb-2">
+                            1. Menüpontok / Kategóriák kezelése
+                        </h3>
+                        <div class="flex gap-1 mb-2">
+                            <input type="text" id="new-cat-name" placeholder="Új menüpont neve..." class="y2k-input flex-1">
+                            <button onclick="addCategory()" class="y2k-btn px-2 text-xs">Hozzáad</button>
+                        </div>
+                        <ul id="admin-category-list" class="space-y-1 text-xs max-h-36 overflow-y-auto border border-gray-200 p-1"></ul>
+                    </div>
+
+                    <div class="bg-white p-2.5 border border-gray-300 rounded">
+                        <h3 class="font-bold text-xs text-red-700 border-b border-gray-300 pb-1 mb-2" id="article-form-title">
+                            2. Új cikk írása / Szerkesztése
+                        </h3>
+                        <form id="article-form" onsubmit="saveArticle(event)" class="flex flex-col gap-2 text-xs">
+                            <input type="hidden" id="article-id">
+                            
+                            <div>
+                                <label class="font-bold block text-[11px]">Kategória kiválasztása:</label>
+                                <select id="article-category-select" class="y2k-input w-full" required></select>
+                            </div>
+
+                            <div>
+                                <label class="font-bold block text-[11px]">Cikk Címe:</label>
+                                <input type="text" id="article-title-input" placeholder="Pl. Új szerzeményem" class="y2k-input w-full" required>
+                            </div>
+
+                            <div>
+                                <label class="font-bold block text-[11px]">HTML Fájl Hivatkozás (külön oldalként megnyitáshoz):</label>
+                                <input type="text" id="article-link-input" placeholder="cikkek/ncore-script.html" class="y2k-input w-full">
+                            </div>
+
+                            <div>
+                                <label class="font-bold block text-[11px]">Kép csatolása (Fájl vagy URL):</label>
+                                <input type="url" id="article-img-url" placeholder="https://..." class="y2k-input w-full mb-1" oninput="clearFileInput()">
+                                <input type="file" id="article-img-file" accept="image/*" class="text-[11px]" onchange="clearUrlInput()">
+                            </div>
+
+                            <div>
+                                <label class="font-bold block text-[11px]">Összefoglaló / Leírás (a cikk kártyáján jelenik meg):</label>
+                                <textarea id="article-content-input" rows="4" placeholder="Írd ide a cikk rövid összefoglalóját..." class="y2k-input w-full" required></textarea>
+                            </div>
+
+                            <div class="flex gap-2 mt-1">
+                                <button type="submit" class="y2k-btn px-4 py-1 text-xs y2k-btn-active">MENTÉS</button>
+                                <button type="button" onclick="resetArticleForm()" class="y2k-btn px-2 py-1 text-xs text-gray-600">Mégse</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portal-box p-2 bg-gradient-to-r from-gray-100 to-white flex justify-between items-center">
+                <h2 id="current-section-title" class="font-bold text-sm text-blue-900 flex items-center gap-2">
+                    <!-- Dinamikus címsor -->
+                </h2>
+            </div>
+
+            <div id="articles-container" class="flex flex-col gap-3">
+                <!-- Dinamikus Tartalom / Bemutatkozás / Cikkek -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="w-full max-w-6xl mx-auto mt-6 px-3 text-center text-xs text-gray-600">
+        <div class="portal-box p-3 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 flex flex-col items-center gap-1">
+            <p>© 2026 Attis217 WebPortálja | Minden jog fenntartva!</p>
+            <p class="text-[10px] text-gray-500">Fejlesztve HTML, CSS (Tailwind) és JavaScript alapon.</p>
+        </div>
+    </footer>
+
+    <script>
+        const DEFAULT_CATEGORIES = [
+            { id: 'home', name: 'Home', icon: 'fa-house' },
+            { id: 'motorok', name: 'Motorok', icon: 'fa-motorcycle' },
+            { id: 'games', name: 'Játékok', icon: 'fa-cubes' },
+            { id: 'travel', name: 'Utazás', icon: 'fa-plane' },
+            { id: 'comics', name: 'Képregények', icon: 'fa-book' },
+            { id: 'nfl', name: 'NFL Trading Card', icon: 'fa-id-card' },
+            { id: 'linux', name: 'Linux', icon: 'fa-terminal' }
+        ];
+
+        const DEFAULT_ARTICLES = [
+            {
+                id: 'art_1',
+                categoryId: 'motorok',
+                title: 'Eddig próbált motorok',
+                content: 'Az évek során kipróbált motorok.',
+                link: 'cikkek/eddigimotorok.html',
+                image: 'images/motorok.jpg',
+                date: '2026.10.05 21:26'
+            },
+            {
+                id: 'art_2',
+                categoryId: 'games',
+                title: 'Eddigi figuráim, amik megvannak',
+                content: 'GIJoe gyűjteményem',
+                link: 'cikkek/gijoe.html',
+                image: 'images/gijoe.png',
+                date: '2026.10.05 21:26'
+            },
+            {
+                id: 'art_3',
+                categoryId: 'games',
+                title: 'LEGO',
+                content: '',
+                link: '#',
+                image: 'images/lego.jpg',
+                date: '2026.10.05 21:26'
+            },
+            {
+                id: 'art_4',
+                categoryId: 'nfl',
+                title: 'NFL kártyáim',
+                content: 'NFL kártya gyűjteményem',
+                link: 'cikkek/nfl-trading-card.html',
+                image: 'images/nfl_tradingcard.jpg',
+                date: '2026.10.05 21:26'
+            },
+            {
+                id: 'art_5',
+                categoryId: 'linux',
+                title: 'nCore RSS letöltő script',
+                content: 'Az alábbi Bash script automatikusan ellenőrzi az nCore RSS könyvjelzőmet, kiszűri az új torrenteket, és elküldi őket a Deluge letöltőprogramnak.',
+                link: 'cikkek/ncore-script.html',
+                image: 'https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=600&q=80',
+                date: '2026.10.05 21:26'
+            },
+            {
+                id: 'art_6',
+                categoryId: 'linux',
+                title: 'Rendszerfrissítés script',
+                content: 'Az alábbi Bash script elvégzi a teljes rendszerfrissítést.',
+                link: 'cikkek/ncore-script2.html',
+                image: 'https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=600&q=80',
+                date: '2026.10.05 21:26'
+            },
+            {
+                id: 'art_7',
+                categoryId: 'comics',
+                title: 'Képregény gyűjteményem',
+                content: 'Füzetek, TPB-k',
+                link: '#',
+                image: 'images/comics.jpg',
+                date: '2026.10.05 21:26'
+            },
+
+            {
+                id: 'art_8',
+                categoryId: 'travel',
+                title: 'Első motoros túra',
+                content: 'Motoros túra a haverokkal',
+                link: 'cikkek/travel.html',
+                image: 'images/foto10.jpg',
+                date: '2026.10.07 12:02'
+            },
+        ];
+
+        let categories = [];
+        let articles = [];
+        let currentCategory = 'home';
+        let searchQuery = '';
+        let isAdminOpen = false;
+
+        function loadData() {
+            const savedCats = localStorage.getItem('y2k_categories');
+            const savedArts = localStorage.getItem('y2k_articles');
+
+            categories = savedCats ? JSON.parse(savedCats) : DEFAULT_CATEGORIES;
+            articles = savedArts ? JSON.parse(savedArts) : DEFAULT_ARTICLES;
+
+            if (!categories.some(c => c.id === 'home')) {
+                categories.unshift({ id: 'home', name: 'Nyitóoldal', icon: 'fa-house' });
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('y2k_categories', JSON.stringify(categories));
+            localStorage.setItem('y2k_articles', JSON.stringify(articles));
+        }
+
+        function renderCategoryMenu() {
+            const container = document.getElementById('category-menu');
+            const selectContainer = document.getElementById('article-category-select');
+            
+            container.innerHTML = '';
+            selectContainer.innerHTML = '';
+
+            categories.forEach(cat => {
+                const btn = document.createElement('button');
+                btn.className = `y2k-btn w-full text-left px-2 py-1.5 text-xs flex items-center justify-between ${currentCategory === cat.id ? 'y2k-btn-active' : ''}`;
+                btn.onclick = () => switchCategory(cat.id);
+                btn.innerHTML = `
+                    <span><i class="fa-solid ${cat.icon || 'fa-folder'} mr-1.5 text-xs"></i>${cat.name}</span>
+                    <i class="fa-solid fa-angle-right text-[10px] opacity-70"></i>
+                `;
+                container.appendChild(btn);
+
+                if (cat.id !== 'home') {
+                    const option = document.createElement('option');
+                    option.value = cat.id;
+                    option.textContent = cat.name;
+                    selectContainer.appendChild(option);
+                }
+            });
+
+            renderAdminCategoryList();
+        }
+
+        function renderAdminCategoryList() {
+            const list = document.getElementById('admin-category-list');
+            list.innerHTML = '';
+
+            categories.forEach(cat => {
+                const li = document.createElement('li');
+                li.className = 'flex justify-between items-center bg-gray-50 px-2 py-1 border border-gray-300 rounded';
+                
+                const deleteBtnHtml = cat.id === 'home' 
+                    ? '<span class="text-gray-400 text-[10px] italic">[Rendszer]</span>'
+                    : `<button onclick="deleteCategory('${cat.id}')" class="text-red-600 hover:underline font-bold text-[11px]">[Törlés]</button>`;
+
+                li.innerHTML = `
+                    <span class="font-bold text-gray-800">${cat.name} <span class="text-[10px] text-gray-500">(${cat.id})</span></span>
+                    ${deleteBtnHtml}
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        function addCategory() {
+            const input = document.getElementById('new-cat-name');
+            const name = input.value.trim();
+            if (!name) return;
+
+            const id = name.toLowerCase().replace(/[^a-z0-9]/g, '');
+            if (categories.some(c => c.id === id)) {
+                alert('Ilyen azonosítójú kategória már létezik!');
+                return;
+            }
+
+            categories.push({ id, name, icon: 'fa-folder' });
+            saveData();
+            renderCategoryMenu();
+            input.value = '';
+        }
+
+        function deleteCategory(catId) {
+            if (catId === 'home') return;
+            if (categories.length <= 2) {
+                alert('Legalább egy tartalom kategóriának maradnia kell!');
+                return;
+            }
+            if (!confirm('Biztosan törlöd ezt a kategóriát?')) return;
+
+            categories = categories.filter(c => c.id !== catId);
+            articles = articles.filter(a => a.categoryId !== catId);
+
+            if (currentCategory === catId) {
+                currentCategory = 'home';
+            }
+
+            saveData();
+            renderCategoryMenu();
+            renderArticles();
+        }
+
+        function switchCategory(catId) {
+            currentCategory = catId;
+            searchQuery = '';
+            const searchInput = document.getElementById('search-input');
+            if (searchInput) searchInput.value = '';
+
+            renderCategoryMenu();
+            renderArticles();
+        }
+
+        function handleSearch() {
+            searchQuery = document.getElementById('search-input').value;
+            renderArticles();
+        }
+
+        function renderArticles() {
+            const container = document.getElementById('articles-container');
+            const activeCat = categories.find(c => c.id === currentCategory);
+
+            if (!container) return;
+
+            // 1. HA NYITÓOLDALON VAGYUNK ÉS NINCS KERESÉS -> BEMUTATKOZÓ SZÖVEG JELENIK MEG
+            if (currentCategory === 'home' && searchQuery.trim() === '') {
+                document.getElementById('current-section-title').innerHTML =
+                    `<i class="fa-solid fa-house text-blue-600"></i> NYITÓOLDAL`;
+
+                container.innerHTML = `
+                    <article class="portal-box p-4 bg-white">
+                        <div class="portal-header-silver mb-3">
+                            <span class="font-bold text-blue-950 text-sm">Üdvözöllek a weboldalamon!</span>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row gap-4 items-start mb-4">
+                            <div class="w-full md:w-48 text-center flex-shrink-0">
+                                <img src="images/starboost.webp" 
+                                     alt="Attis217" 
+                                     class="w-45 h-96 mx-auto object-cover border-2 border-gray-400 p-1 bg-gray-100 shadow rounded">
+                                <span class="text-[10px] text-gray-500 mt-1 block">Mark XXXIX</span>
+                            </div>
+
+                            <div class="text-xs space-y-2.5 leading-relaxed text-gray-800 flex-1">
+                                <h3 class="font-bold text-blue-900 text-sm border-b pb-1">Attis vagyok!</h3>
+                                <p>
+                                    Ezt a portált azért hoztam létre, hogy egy helyen gyűjtsem össze és rendszerezzem a hobbijaimat, gyűjteményeimet, valamint a hasznos technikai jegyzeteimet.
+                                </p>
+                                <ul class="list-disc list-inside space-y-1 pl-2 font-bold text-gray-700">
+                                    <li><i class="fa-solid fa-motorcycle text-blue-600 w-5"></i> Motorok – Tapasztalatok, túrák és tesztek</li>
+                                    <li><i class="fa-solid fa-cubes text-blue-600 w-5"></i> Játékok – Retro figurák, járművek és gyűjtemények</li>
+                                    <li><i class="fa-solid fa-plane text-blue-600 w-5"></i> Utazás – Érdekes helyek, éttermek </li>
+                                    <li><i class="fa-solid fa-id-card text-blue-600 w-5"></i> NFL Cards – Ritka kártyák és cserék</li>
+                                    <li><i class="fa-solid fa-terminal text-blue-600 w-5"></i> Linux – Hasznos scriptek, automatizálások és tippek</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="p-2.5 bg-blue-50 border border-blue-200 rounded text-xs text-blue-900 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-info text-blue-600 text-base"></i>
+                            <div>
+                                <strong>Válassz egy menüpontot a bal oldalon</strong> a cikkek és részletek elolvasásához, vagy használd a keresőt a gyors megtaláláshoz!
+                            </div>
+                        </div>
+                    </article>
+                `;
+                return;
+            }
+
+            // 2. HA KATEGÓRIÁBAN VAGYUNK VAGY KERESÜNK -> CIKKEK MEGJELENÍTÉSE
+            if (currentCategory === 'home') {
+                document.getElementById('current-section-title').innerHTML =
+                    `<i class="fa-solid fa-magnifying-glass text-blue-600"></i> KERESÉSI EREDMÉNYEK: "${escapeHtml(searchQuery)}"`;
+            } else {
+                document.getElementById('current-section-title').innerHTML =
+                    `<i class="fa-solid fa-folder-open text-yellow-500"></i> KATEGÓRIA: ${activeCat ? escapeHtml(activeCat.name.toUpperCase()) : ''}`;
+            }
+
+            let filtered = currentCategory === 'home' 
+                ? [...articles] 
+                : articles.filter(article => article.categoryId === currentCategory);
+
+            if (searchQuery.trim() !== '') {
+                const query = searchQuery.toLowerCase();
+                filtered = filtered.filter(article =>
+                    article.title.toLowerCase().includes(query) ||
+                    article.content.toLowerCase().includes(query)
+                );
+            }
+
+            container.innerHTML = '';
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="portal-box p-4 bg-white text-center italic text-gray-500">
+                        ${searchQuery
+                            ? 'Nincs a keresésnek megfelelő cikk.'
+                            : 'Ebben a kategóriában még nincsenek cikkek.'}
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(article => {
+                const articleLink = article.link || '#';
+                const catObj = categories.find(c => c.id === article.categoryId);
+                const catName = catObj ? catObj.name : article.categoryId;
+
+                const imageHtml = article.image
+                    ? `
+                        <a href="${escapeHtml(articleLink)}">
+            <div class="my-2 bg-gray-100 border border-gray-300 rounded flex justify-center items-center p-1 min-h-[140px] max-h-64 overflow-hidden">
+                <img src="${escapeHtml(article.image)}"
+                    class="max-h-100 w-auto max-w-full object-contain cursor-pointer hover:opacity-90"
+                    alt="${escapeHtml(article.title)}"
+                    onerror="this.parentElement.style.display='none'">
+            </div>
+        </a>
+                      `
+                    : '';
+
+                container.innerHTML += `
+                    <article class="portal-box p-3 bg-white">
+                        <div class="portal-header-silver flex justify-between items-center">
+                            <div class="flex items-center gap-2">
+                                <a href="${escapeHtml(articleLink)}" class="font-bold text-blue-950 hover:underline">
+                                    ${escapeHtml(article.title)}
+                                </a>
+                                <span class="bg-blue-100 text-blue-800 text-[10px] px-1.5 py-0.5 rounded font-bold border border-blue-300">
+                                    ${escapeHtml(catName)}
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <button onclick="editArticle('${escapeHtml(article.id)}')" class="text-blue-600 text-[10px]">[Szerkeszt]</button>
+                                <button onclick="deleteArticle('${escapeHtml(article.id)}')" class="text-red-600 text-[10px]">[Töröl]</button>
+                            </div>
+                        </div>
+
+                        ${imageHtml}
+
+                        <div class="text-xs py-2 text-gray-800 leading-relaxed">
+                            ${escapeHtml(article.content)}
+                        </div>
+
+                        <div class="flex justify-between items-center pt-2 border-t text-[11px] text-gray-600">
+                            <span>${escapeHtml(article.date)}</span>
+
+                            <a href="${escapeHtml(articleLink)}" class="y2k-btn px-2.5 py-1 text-xs font-bold text-blue-900 inline-block">
+                                Részletek / Elolvasom &raquo;
+                            </a>
+                        </div>
+                    </article>
+                `;
+            });
+        }
+
+        function clearFileInput() { document.getElementById('article-img-file').value = ''; }
+        function clearUrlInput() { document.getElementById('article-img-url').value = ''; }
+
+        async function saveArticle(e) {
+            e.preventDefault();
+
+            const articleId = document.getElementById('article-id').value;
+            const categoryId = document.getElementById('article-category-select').value;
+            const title = document.getElementById('article-title-input').value.trim();
+            const link = document.getElementById('article-link-input').value.trim();
+            const content = document.getElementById('article-content-input').value.trim();
+            const urlInput = document.getElementById('article-img-url').value.trim();
+            const fileInput = document.getElementById('article-img-file');
+
+            let imageUrl = urlInput;
+
+            if (!imageUrl && fileInput.files && fileInput.files[0]) {
+                const file = fileInput.files[0];
+                imageUrl = await new Promise((resolve) => {
+                    const reader = new FileReader();
+                    reader.onload = (event) => resolve(event.target.result);
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            const now = new Date();
+            const dateStr = `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+
+            if (articleId) {
+                const idx = articles.findIndex(a => a.id === articleId);
+                if (idx !== -1) {
+                    articles[idx].categoryId = categoryId;
+                    articles[idx].title = title;
+                    articles[idx].link = link;
+                    articles[idx].content = content;
+                    if (imageUrl) articles[idx].image = imageUrl;
+                }
+            } else {
+                const newArt = {
+                    id: 'art_' + Date.now(),
+                    categoryId,
+                    title,
+                    link,
+                    content,
+                    image: imageUrl,
+                    date: dateStr
+                };
+                articles.unshift(newArt);
+            }
+
+            saveData();
+            resetArticleForm();
+            renderCategoryMenu();
+            renderArticles();
+        }
+
+        function editArticle(id) {
+            const art = articles.find(a => a.id === id);
+            if (!art) return;
+
+            if (!isAdminOpen) toggleAdminPanel();
+
+            document.getElementById('article-id').value = art.id;
+            document.getElementById('article-category-select').value = art.categoryId;
+            document.getElementById('article-title-input').value = art.title;
+            document.getElementById('article-link-input').value = art.link || '';
+            document.getElementById('article-content-input').value = art.content;
+            document.getElementById('article-img-url').value = art.image && art.image.startsWith('http') ? art.image : '';
+            document.getElementById('article-form-title').innerText = '2. Cikk Szerkesztése';
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function deleteArticle(id) {
+            if (!confirm('Biztosan törölni szeretnéd ezt a cikket?')) return;
+            articles = articles.filter(a => String(a.id) !== String(id));
+            saveData();
+            renderArticles();
+        }
+
+        function resetArticleForm() {
+            document.getElementById('article-form').reset();
+            document.getElementById('article-id').value = '';
+            document.getElementById('article-form-title').innerText = '2. Új cikk írása / Szerkesztése';
+        }
+
+        function toggleAdminPanel() {
+            const panel = document.getElementById('admin-panel');
+            isAdminOpen = !isAdminOpen;
+            if (isAdminOpen) {
+                panel.classList.remove('hidden');
+            } else {
+                panel.classList.add('hidden');
+                resetArticleForm();
+            }
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        window.onload = function() {
+            updateCurrentDate();
+            loadData();
+            renderCategoryMenu();
+            renderArticles();
+        };
+
+        function updateCurrentDate() {
+            const now = new Date();
+            document.getElementById('current-date').innerText = `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}`;
+        }
+    </script>
+</body>
+</html>

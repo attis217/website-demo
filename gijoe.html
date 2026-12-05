@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G.I. Joe - Meglévő figurák - Attis217 WebPortálja</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tahoma:wght@400;700&family=Verdana:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Verdana', 'Tahoma', sans-serif;
+            background-color: #d8e2ec;
+            background-image: linear-gradient(to bottom, #b0c4de 0%, #e6eef5 250px, #d8e2ec 100%);
+            color: #1a2530;
+            font-size: 12px;
+        }
+        .portal-box {
+            background-color: #ffffff;
+            border: 1px solid #7092be;
+            border-radius: 4px;
+            box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.15);
+        }
+        .portal-header-silver {
+            background: linear-gradient(to bottom, #f3f5f8 0%, #dbe3ed 50%, #c4d1e0 51%, #dbe3ed 100%);
+            color: #1b355a;
+            font-family: 'Tahoma', sans-serif;
+            font-weight: bold;
+            border-top-left-radius: 3px;
+            border-top-right-radius: 3px;
+            padding: 6px 10px;
+            border-bottom: 1px solid #99aabf;
+        }
+        .y2k-btn {
+            background: linear-gradient(to bottom, #ffffff 0%, #e4edf7 50%, #cbe3e9 51%, #dce7f5 100%);
+            border: 1px solid #486891;
+            border-radius: 3px;
+            color: #0f2b48;
+            font-family: 'Tahoma', sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 1px 2px rgba(0,0,0,0.1);
+            text-decoration: none;
+        }
+        .y2k-btn:hover {
+            background: linear-gradient(to bottom, #fffde6 0%, #ffeb99 50%, #ffd633 51%, #ffe066 100%);
+            border-color: #b38600;
+            color: #4d3800;
+	}
+	/* Nagyított felugró ablak stílusa */
+        #image-preview-popup {
+            position: fixed;
+            display: none;
+            z-index: 9999;
+            pointer-events: none;
+            background-color: #ffffff;
+            border: 2px solid #7092be;
+            border-radius: 6px;
+            padding: 6px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            max-width: 450px;
+        }
+
+    </style>
+</head>
+<body class="min-h-screen py-6 px-3">
+
+    <!-- FEJLÉC -->
+    <header class="w-full max-w-4xl mx-auto mb-3">
+        <div class="portal-box p-1.5 mb-2 bg-gradient-to-r from-gray-100 to-gray-200 flex flex-wrap justify-between items-center text-[11px] text-gray-700">
+           <div class="flex items-center gap-3">
+                <span class="flex items-center gap-1 font-bold text-blue-900">
+                    <i class="fa-solid fa-globe text-blue-600"></i> <span class="text-xs bg-green-400 text-black px-2 py-0.5 rounded font-bold uppercase tracking-normal">v1.0</span>
+                </span>
+                <span class="text-gray-400">|</span> 
+                <div class="text-blue-600 font-bold">Dátum: <span id="current-date"></span></div>
+                <div class="text-gray-800 font-bold text-[10px]">Host: Local</div>
+            </div>
+        </div>
+
+        <div class="portal-box p-4 mb-3 bg-gradient-to-r from-blue-900 via-blue-700 to-indigo-900 text-white relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1/2 bg-white/10 pointer-events-none"></div>
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 relative z-10">
+                <div>
+                    <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-white drop-shadow-[2px_2px_3px_rgba(0,0,0,0.8)] font-sans">
+                        Attis217 WebPortálja 
+                    </h1>
+                    <p class="text-blue-100 text-xs mt-1 font-sans">
+                        Hobbijaim, gyűjteményeim és jegyzeteim: Motorok • GI Joe • LEGO • NFL Cards • Linux
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="w-full max-w-4xl mx-auto flex flex-col gap-3">
+        
+        <!-- VISSZA GOMB -->
+        <div>
+            <a href="../index.html" onclick="history.back(); return false;" class="y2k-btn px-3 py-1.5 text-xs inline-flex items-center gap-1">
+                &laquo; Vissza
+            </a>
+        </div>
+
+        <!-- CIKK DOBOZ -->
+        <article class="portal-box p-4 bg-white">
+            
+            <div class="portal-header-silver flex justify-between items-center mb-3">
+                <h1 class="text-sm font-bold text-blue-950 flex items-center gap-2">
+                    <i class="fa-solid fa-cubes text-blue-600"></i> G.I. Joe - Meglévő figurák
+                </h1>
+                <span class="text-[11px] text-gray-600">2026.10.06 10:26</span>
+            </div>
+
+            <!-- SZÖVEGES LISTA -->
+            <div class="mb-4">
+                <p class="font-bold mb-2 text-gray-800">A gyűjtemény:</p>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1 text-xs text-gray-800 bg-gray-50 p-3 rounded border border-gray-200">
+                    <div>- Budo <a href="https://www.yojoe.com/action/88/budo.shtml" target="_blank" class="text-blue-800 hover:underline"><i class="fa-solid fa-globe"></i></a></div>
+                    <div>- Duke <a href="https://www.yojoe.com/action/83/duke1.shtml" target="_blank" class="text-blue-800 hover:underline"><i class="fa-solid fa-globe"></i></a></div>
+                    <div>- Countdown <a href="https://www.yojoe.com/action/89/countdown.shtml" target="_blank" class="text-blue-800 hover:underline"><i class="fa-solid fa-globe"></i></a></div>
+                    <div>- Snake Eyes <a href="https://www.yojoe.com/action/89/snakeeyes3.shtml" target="_blank" class="text-blue-800 hover:underline"><i class="fa-solid fa-globe"></i></a></div>
+                    <div>- Stalker <a href="https://www.yojoe.com/action/89/stalker2.shtml" target="_blank" class="text-blue-800 hover:underline"><i class="fa-solid fa-globe"></i></a></div>
+                    <div>- Targat <a href="https://www.yojoe.com/action/89/targat.shtml" target="_blank" class="text-blue-800 hover:underline"><i class="fa-solid fa-globe"></i></a></div>
+                    <div>- Ambush <a href="https://www.yojoe.com/action/90/ambush.shtml" target="_blank" class="text-blue-800 hover:underline"><i class="fa-solid fa-globe"></i></a></div>
+                    <div>- Metalhead <a href="https://www.yojoe.com/action/90/metalhead.shtml" target="_blank" class="text-blue-800 hover:underline"><i class="fa-solid fa-globe"></i></a></div>
+                    <div>- Sawviper <a href="https://www.yojoe.com/action/90/sawviper.shtml" target="_blank" class="text-blue-800 hover:underline"><i class="fa-solid fa-globe"></i></a></div>
+                    <div>- Airwave <a href="https://www.yojoe.com/action/90/airwave.shtml" target="_blank" class="text-blue-800 hover:underline"><i class="fa-solid fa-globe"></i></a></div>
+                    <div>- Staticline <a href="https://www.yojoe.com/action/90/staticline.shtml" target="_blank" class="text-blue-800 hover:underline"><i class="fa-solid fa-globe"></i></a></div>
+                    <div>- Dusty <a href="https://www.yojoe.com/action/91/dusty3.shtml" target="_blank" class="text-blue-800 hover:underline"><i class="fa-solid fa-globe"></i></a></div>
+                    <div>- Tracker <a href="https://www.yojoe.com/action/91/tracker.shtml" target="_blank" class="text-blue-800 hover:underline"><i class="fa-solid fa-globe"></i></a></div>
+                    <div>- Dice <a href="https://www.yojoe.com/action/92/dice.shtml" target="_blank" class="text-blue-800 hover:underline"><i class="fa-solid fa-globe"></i></a></div>
+                    <div>- Falcon <a href="https://www.yojoe.com/action/91/ltfalcon2.shtml" target="_blank" class="text-blue-800 hover:underline"><i class="fa-solid fa-globe"></i></a></div>
+		            <div>- Hammer <a href="https://www.3djoes.com/hammer.html" target="_blank" class="text-blue-800 hover:underline"><i class="fa-solid fa-globe"></i></a></div>
+                    <div>- Cobra Piranha <a href="https://www.yojoe.com/vehicles/90/piranha.shtml" target="_blank" class="text-blue-800 hover:underline"><i class="fa-solid fa-globe"></i></a></div>
+                </div>
+            </div>
+
+            <!-- KÉPES GALÉRIA / RÁCS A GYŰJTEMÉNY ALATT -->
+            <div class="mt-6 pt-4 border-t border-gray-300">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="font-bold text-blue-950 text-xs uppercase flex items-center gap-1.5">
+                        <i class="fa-solid fa-images text-blue-600"></i> Figurák Galériája
+                    </span>
+                    <span class="text-[10px] text-gray-500">Kattints a képre az adatlaphoz!</span>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+
+                    <!-- 1. BUDO -->
+                    <a href="https://www.yojoe.com/action/88/budo.shtml" target="_blank" 
+                       onmouseenter="showPreview('images/budo.jpg', 'Budo (1988)')" 
+                       onmousemove="movePreview(event)" 
+                       onmouseleave="hidePreview()"
+                       class="portal-box p-2 bg-gray-50 hover:bg-yellow-50 hover:border-blue-500 transition-all flex flex-col items-center justify-between text-center group">
+                        <div class="w-full h-36 bg-white border border-gray-300 rounded p-1 flex justify-center items-center overflow-hidden mb-1.5 shadow-inner">
+                            <img src="images/budo.jpg" alt="Budo" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-200" onerror="this.src='https://via.placeholder.com/150?text=Budo'">
+                        </div>
+                        <div class="font-bold text-[11px] text-blue-950 group-hover:text-blue-700 leading-tight">Budo (1988)</div>
+                        <span class="text-[10px] text-blue-600 mt-1"><i class="fa-solid fa-globe"></i> Adatlap</span>
+                    </a>
+
+                    <!-- 2. DUKE -->
+                    <a href="https://www.yojoe.com/action/83/duke1.shtml" target="_blank" 
+                       onmouseenter="showPreview('images/duke.jpg', 'Duke (1983)')" 
+                       onmousemove="movePreview(event)" 
+                       onmouseleave="hidePreview()"
+                       class="portal-box p-2 bg-gray-50 hover:bg-yellow-50 hover:border-blue-500 transition-all flex flex-col items-center justify-between text-center group">
+                        <div class="w-full h-36 bg-white border border-gray-300 rounded p-1 flex justify-center items-center overflow-hidden mb-1.5 shadow-inner">
+                            <img src="images/duke.jpg" alt="Duke" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-200" onerror="this.src='https://via.placeholder.com/150?text=Duke'">
+                        </div>
+                        <div class="font-bold text-[11px] text-blue-950 group-hover:text-blue-700 leading-tight">Duke (1983)</div>
+                        <span class="text-[10px] text-blue-600 mt-1"><i class="fa-solid fa-globe"></i> Adatlap</span>
+                    </a>
+
+                    <!-- 3. COUNTDOWN -->
+                    <a href="https://www.yojoe.com/action/89/countdown.shtml" target="_blank" 
+                        onmouseenter="showPreview('images/countdown.jpg', 'Countdown (1989)')" 
+                        onmousemove="movePreview(event)" 
+                        onmouseleave="hidePreview()"
+                        class="portal-box p-2 bg-gray-50 hover:bg-yellow-50 hover:border-blue-500 transition-all flex flex-col items-center justify-between text-center group">
+                        <div class="w-full h-36 bg-white border border-gray-300 rounded p-1 flex justify-center items-center overflow-hidden mb-1.5 shadow-inner">
+                            <img src="images/countdown.jpg" alt="Countdown" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-200" onerror="this.src='https://via.placeholder.com/150?text=Countdown'">
+                        </div>
+                        <div class="font-bold text-[11px] text-blue-950 group-hover:text-blue-700 leading-tight">Countdown (1989)</div>
+                        <span class="text-[10px] text-blue-600 mt-1"><i class="fa-solid fa-globe"></i> Adatlap</span>
+                    </a>
+
+                    <!-- 4. SNAKE EYES -->
+                    <a href="https://www.yojoe.com/action/89/snakeeyes3.shtml" target="_blank"
+                        onmouseenter="showPreview('images/snakeeyes.jpg', 'Snakeeyes (1989)')" 
+                        onmousemove="movePreview(event)" 
+                        onmouseleave="hidePreview()"
+                        class="portal-box p-2 bg-gray-50 hover:bg-yellow-50 hover:border-blue-500 transition-all flex flex-col items-center justify-between text-center group">
+                        <div class="w-full h-36 bg-white border border-gray-300 rounded p-1 flex justify-center items-center overflow-hidden mb-1.5 shadow-inner">
+                            <img src="images/snakeeyes.jpg" alt="Snake Eyes" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-200" onerror="this.src='https://via.placeholder.com/150?text=Snake+Eyes'">
+                        </div>
+                        <div class="font-bold text-[11px] text-blue-950 group-hover:text-blue-700 leading-tight">Snake Eyes (1989)</div>
+                        <span class="text-[10px] text-blue-600 mt-1"><i class="fa-solid fa-globe"></i> Adatlap</span>
+                    </a>
+
+                    <!-- 5. STALKER -->
+                    <a href="https://www.yojoe.com/action/89/stalker2.shtml" target="_blank"
+                        onmouseenter="showPreview('images/stalker.jpg', 'Stalker (1989)')" 
+                        onmousemove="movePreview(event)" 
+                        onmouseleave="hidePreview()"
+                        class="portal-box p-2 bg-gray-50 hover:bg-yellow-50 hover:border-blue-500 transition-all flex flex-col items-center justify-between text-center group">
+                        <div class="w-full h-36 bg-white border border-gray-300 rounded p-1 flex justify-center items-center overflow-hidden mb-1.5 shadow-inner">
+                            <img src="images/stalker.jpg" alt="Stalker" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-200" onerror="this.src='https://via.placeholder.com/150?text=Stalker'">
+                        </div>
+                        <div class="font-bold text-[11px] text-blue-950 group-hover:text-blue-700 leading-tight">Stalker (1989)</div>
+                        <span class="text-[10px] text-blue-600 mt-1"><i class="fa-solid fa-globe"></i> Adatlap</span>
+                    </a>
+
+                    <!-- 6. TARGAT -->
+                    <a href="https://www.yojoe.com/action/89/targat.shtml" target="_blank" 
+                        onmouseenter="showPreview('images/targat.jpg', 'Targat (1989)')" 
+                        onmousemove="movePreview(event)" 
+                        onmouseleave="hidePreview()"
+                        class="portal-box p-2 bg-gray-50 hover:bg-yellow-50 hover:border-blue-500 transition-all flex flex-col items-center justify-between text-center group">
+                        <div class="w-full h-36 bg-white border border-gray-300 rounded p-1 flex justify-center items-center overflow-hidden mb-1.5 shadow-inner">
+                            <img src="images/targat.jpg" alt="Targat" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-200" onerror="this.src='https://via.placeholder.com/150?text=Targat'">
+                        </div>
+                        <div class="font-bold text-[11px] text-blue-950 group-hover:text-blue-700 leading-tight">Targat (1989)</div>
+                        <span class="text-[10px] text-blue-600 mt-1"><i class="fa-solid fa-globe"></i> Adatlap</span>
+                    </a>
+
+                    <!-- 7. AMBUSH -->
+                    <a href="https://www.yojoe.com/action/90/ambush.shtml" target="_blank"
+                        onmouseenter="showPreview('images/ambush.jpg', 'Ambush (1990)')" 
+                        onmousemove="movePreview(event)" 
+                        onmouseleave="hidePreview()"
+                        class="portal-box p-2 bg-gray-50 hover:bg-yellow-50 hover:border-blue-500 transition-all flex flex-col items-center justify-between text-center group">
+                        <div class="w-full h-36 bg-white border border-gray-300 rounded p-1 flex justify-center items-center overflow-hidden mb-1.5 shadow-inner">
+                            <img src="images/ambush.jpg" alt="Ambush" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-200" onerror="this.src='https://via.placeholder.com/150?text=Ambush'">
+                        </div>
+                        <div class="font-bold text-[11px] text-blue-950 group-hover:text-blue-700 leading-tight">Ambush (1990)</div>
+                        <span class="text-[10px] text-blue-600 mt-1"><i class="fa-solid fa-globe"></i> Adatlap</span>
+                    </a>
+
+                    <!-- 8. METALHEAD -->
+                    <a href="https://www.yojoe.com/action/90/metalhead.shtml" target="_blank" 
+                        onmouseenter="showPreview('images/metalhead.jpg', 'Metalhead (1990)')" 
+                        onmousemove="movePreview(event)" 
+                        onmouseleave="hidePreview()"
+                        class="portal-box p-2 bg-gray-50 hover:bg-yellow-50 hover:border-blue-500 transition-all flex flex-col items-center justify-between text-center group">
+                        <div class="w-full h-36 bg-white border border-gray-300 rounded p-1 flex justify-center items-center overflow-hidden mb-1.5 shadow-inner">
+                            <img src="images/metalhead.jpg" alt="Metalhead" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-200" onerror="this.src='https://via.placeholder.com/150?text=Metalhead'">
+                        </div>
+                        <div class="font-bold text-[11px] text-blue-950 group-hover:text-blue-700 leading-tight">Metalhead (1990)</div>
+                        <span class="text-[10px] text-blue-600 mt-1"><i class="fa-solid fa-globe"></i> Adatlap</span>
+                    </a>
+
+                    <!-- 9. SAW VIPER -->
+                    <a href="https://www.yojoe.com/action/90/sawviper.shtml" target="_blank" 
+                        onmouseenter="showPreview('images/sawviper.jpg', 'Sawviper (1990)')" 
+                        onmousemove="movePreview(event)" 
+                        onmouseleave="hidePreview()"
+                        class="portal-box p-2 bg-gray-50 hover:bg-yellow-50 hover:border-blue-500 transition-all flex flex-col items-center justify-between text-center group">
+                        <div class="w-full h-36 bg-white border border-gray-300 rounded p-1 flex justify-center items-center overflow-hidden mb-1.5 shadow-inner">
+                            <img src="images/sawviper.jpg" alt="Sawviper" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-200" onerror="this.src='https://via.placeholder.com/150?text=Sawviper'">
+                        </div>
+                        <div class="font-bold text-[11px] text-blue-950 group-hover:text-blue-700 leading-tight">Sawviper (1990)</div>
+                        <span class="text-[10px] text-blue-600 mt-1"><i class="fa-solid fa-globe"></i> Adatlap</span>
+                    </a>
+
+                    <!-- 10. AIRWAVE -->
+                    <a href="https://www.yojoe.com/action/90/airwave.shtml" target="_blank" 
+                        onmouseenter="showPreview('images/airwave.jpg', 'Airwave (1990)')" 
+                        onmousemove="movePreview(event)" 
+                        onmouseleave="hidePreview()"
+                        class="portal-box p-2 bg-gray-50 hover:bg-yellow-50 hover:border-blue-500 transition-all flex flex-col items-center justify-between text-center group">
+                        <div class="w-full h-36 bg-white border border-gray-300 rounded p-1 flex justify-center items-center overflow-hidden mb-1.5 shadow-inner">
+                            <img src="images/airwave.jpg" alt="Airwave" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-200" onerror="this.src='https://via.placeholder.com/150?text=Airwave'">
+                        </div>
+                        <div class="font-bold text-[11px] text-blue-950 group-hover:text-blue-700 leading-tight">Airwave (1990)</div>
+                        <span class="text-[10px] text-blue-600 mt-1"><i class="fa-solid fa-globe"></i> Adatlap</span>
+                    </a>
+
+                    <!-- 11. STATICLINE -->
+                    <a href="https://www.yojoe.com/action/90/staticline.shtml" target="_blank" 
+                        onmouseenter="showPreview('images/staticline.jpg', 'Staticline(1990)')" 
+                        onmousemove="movePreview(event)" 
+                        onmouseleave="hidePreview()"
+                        class="portal-box p-2 bg-gray-50 hover:bg-yellow-50 hover:border-blue-500 transition-all flex flex-col items-center justify-between text-center group">
+                        <div class="w-full h-36 bg-white border border-gray-300 rounded p-1 flex justify-center items-center overflow-hidden mb-1.5 shadow-inner">
+                            <img src="images/staticline.jpg" alt="Staticline" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-200" onerror="this.src='https://via.placeholder.com/150?text=Staticline'">
+                        </div>
+                        <div class="font-bold text-[11px] text-blue-950 group-hover:text-blue-700 leading-tight">Staticline (1990)</div>
+                        <span class="text-[10px] text-blue-600 mt-1"><i class="fa-solid fa-globe"></i> Adatlap</span>
+                    </a>
+
+                    <!-- 12. DUSTY -->
+                    <a href="https://www.yojoe.com/action/91/dusty3.shtml" target="_blank" 
+                        onmouseenter="showPreview('images/dusty.jpg', 'Dusty (1990)')" 
+                        onmousemove="movePreview(event)" 
+                        onmouseleave="hidePreview()"
+                        class="portal-box p-2 bg-gray-50 hover:bg-yellow-50 hover:border-blue-500 transition-all flex flex-col items-center justify-between text-center group">
+                        <div class="w-full h-36 bg-white border border-gray-300 rounded p-1 flex justify-center items-center overflow-hidden mb-1.5 shadow-inner">
+                            <img src="images/dusty.jpg" alt="Dusty" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-200" onerror="this.src='https://via.placeholder.com/150?text=Dusty'">
+                        </div>
+                        <div class="font-bold text-[11px] text-blue-950 group-hover:text-blue-700 leading-tight">Dusty (1991)</div>
+                        <span class="text-[10px] text-blue-600 mt-1"><i class="fa-solid fa-globe"></i> Adatlap</span>
+                    </a>
+
+                    <!-- 13. TRACKER -->
+                    <a href="https://www.yojoe.com/action/91/tracker.shtml" target="_blank" 
+                       onmouseenter="showPreview('images/tracker.jpg', 'Tracker (1991)')" 
+                        onmousemove="movePreview(event)" 
+                        onmouseleave="hidePreview()"
+                        class="portal-box p-2 bg-gray-50 hover:bg-yellow-50 hover:border-blue-500 transition-all flex flex-col items-center justify-between text-center group">
+                        <div class="w-full h-36 bg-white border border-gray-300 rounded p-1 flex justify-center items-center overflow-hidden mb-1.5 shadow-inner">
+                            <img src="images/tracker.jpg" alt="Tracker" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-200" onerror="this.src='https://via.placeholder.com/150?text=Tracker'">
+                        </div>
+                        <div class="font-bold text-[11px] text-blue-950 group-hover:text-blue-700 leading-tight">Tracker (1991)</div>
+                        <span class="text-[10px] text-blue-600 mt-1"><i class="fa-solid fa-globe"></i> Adatlap</span>
+                    </a>
+
+                    <!-- 14. DICE -->
+                    <a href="https://www.yojoe.com/action/92/dice.shtml" target="_blank" 
+                        onmouseenter="showPreview('images/dice.jpg', 'Dice (1992)')" 
+                        onmousemove="movePreview(event)" 
+                        onmouseleave="hidePreview()"
+                        class="portal-box p-2 bg-gray-50 hover:bg-yellow-50 hover:border-blue-500 transition-all flex flex-col items-center justify-between text-center group">
+                        <div class="w-full h-36 bg-white border border-gray-300 rounded p-1 flex justify-center items-center overflow-hidden mb-1.5 shadow-inner">
+                            <img src="images/dice.jpg" alt="Dice" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-200" onerror="this.src='https://via.placeholder.com/150?text=Dice'">
+                        </div>
+                        <div class="font-bold text-[11px] text-blue-950 group-hover:text-blue-700 leading-tight">Dice (1992)</div>
+                        <span class="text-[10px] text-blue-600 mt-1"><i class="fa-solid fa-globe"></i> Adatlap</span>
+                    </a>
+
+                    <!-- 15. FALCON -->
+                    <a href="https://www.yojoe.com/action/91/ltfalcon2.shtml" target="_blank" 
+                        onmouseenter="showPreview('images/falcon.jpg', 'Falcon (1991)')" 
+                        onmousemove="movePreview(event)" 
+                        onmouseleave="hidePreview()"
+                        class="portal-box p-2 bg-gray-50 hover:bg-yellow-50 hover:border-blue-500 transition-all flex flex-col items-center justify-between text-center group">
+                        <div class="w-full h-36 bg-white border border-gray-300 rounded p-1 flex justify-center items-center overflow-hidden mb-1.5 shadow-inner">
+                            <img src="images/falcon.jpg" alt="Falcon" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-200" onerror="this.src='https://via.placeholder.com/150?text=Falcon'">
+                        </div>
+                        <div class="font-bold text-[11px] text-blue-950 group-hover:text-blue-700 leading-tight">Falcon (1991)</div>
+                        <span class="text-[10px] text-blue-600 mt-1"><i class="fa-solid fa-globe"></i> Adatlap</span>
+                    </a>
+
+                    <!-- 16. Hammer -->
+                    <a href="https://www.3djoes.com/hammer.html" target="_blank" 
+                        onmouseenter="showPreview('images/hammer.jpg', 'Hammer (1990)')" 
+                        onmousemove="movePreview(event)" 
+                        onmouseleave="hidePreview()"
+                        class="portal-box p-2 bg-gray-50 hover:bg-yellow-50 hover:border-blue-500 transition-all flex flex-col items-center justify-between text-center group">
+                        <div class="w-full h-36 bg-white border border-gray-300 rounded p-1 flex justify-center items-center overflow-hidden mb-1.5 shadow-inner">
+                            <img src="images/hammer.jpg" alt="Downtown" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-200" onerror="this.src='https://via.placeholder.com/150?text=Hammer'">
+                        </div>
+                        <div class="font-bold text-[11px] text-blue-950 group-hover:text-blue-700 leading-tight">Hammer (1990)</div>
+                        <span class="text-[10px] text-blue-600 mt-1"><i class="fa-solid fa-globe"></i> Adatlap</span>
+                    </a>
+
+		    <!-- 17. Piranha -->
+                    <a href="https://www.yojoe.com/vehicles/90/piranha/" target="_blank" 
+                        onmouseenter="showPreview('images/cobrapiranha.jpg', 'Piranha (1990)')" 
+                        onmousemove="movePreview(event)" 
+                        onmouseleave="hidePreview()"
+                        class="portal-box p-2 bg-gray-50 hover:bg-yellow-50 hover:border-blue-500 transition-all flex flex-col items-center justify-between text-center group">
+                        <div class="w-full h-36 bg-white border border-gray-300 rounded p-1 flex justify-center items-center overflow-hidden mb-1.5 shadow-inner">
+                            <img src="images/cobrapiranha.jpg" alt="Cobra Piranha" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-200" onerror="this.src='https://via.placeholder.com/150?text=Piranha'">
+                        </div>
+                        <div class="font-bold text-[11px] text-blue-950 group-hover:text-blue-700 leading-tight">Piranha (1990)</div>
+                        <span class="text-[10px] text-blue-600 mt-1"><i class="fa-solid fa-globe"></i> Adatlap</span>
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- LÁBLÉC TARTALOM A CIKKBEN -->
+            <div class="mt-4 pt-3 border-t text-[11px] text-gray-500 flex justify-between items-center">
+                <span>Kategória: <strong>Játékok</strong> | Szerző: <strong>Attis217</strong></span>
+                <span>Összesen: <strong>15 figura és 2 jármű</strong></span>
+            </div>
+
+        </article>
+
+        <!-- LÁBLÉC -->
+        <footer class="text-center text-xs text-gray-600 py-2">
+            <p>© 2026 Attis217 WebPortálja | Minden jog fenntartva!</p>
+        </footer>
+
+    </div>
+
+    <!-- FELUGRÓ KÉP POPUP ELEMENT -->
+    <div id="image-preview-popup">
+        <img id="preview-img" src="" alt="Preview" class="max-w-full max-h-[300px] object-contain rounded border border-gray-200">
+        <div id="preview-title" class="font-bold text-center text-xs text-blue-950 mt-1 pt-1 border-t border-gray-200"></div>
+    </div>
+
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const dateElem = document.getElementById("current-date");
+            if (dateElem) {
+                const today = new Date();
+                dateElem.textContent = today.toLocaleDateString('hu-HU');
+            }
+        });
+
+	const popup = document.getElementById('image-preview-popup');
+        const previewImg = document.getElementById('preview-img');
+        const previewTitle = document.getElementById('preview-title');
+
+        function showPreview(imgSrc, title) {
+            previewImg.src = imgSrc;
+            previewImg.onerror = function() {
+                this.src = 'https://via.placeholder.com/300?text=' + encodeURIComponent(title);
+            };
+            previewTitle.textContent = title;
+            popup.style.display = 'block';
+        }
+
+        function movePreview(event) {
+            const offsetX = 20;
+            const offsetY = 20;
+            
+            let posX = event.clientX + offsetX;
+            let posY = event.clientY + offsetY;
+
+            // Ha a felugró ablak kilógna a képernyő jobb szélén
+            if (posX + 320 > window.innerWidth) {
+                posX = event.clientX - 330;
+            }
+
+            // Ha a felugró ablak kilógna a képernyő alján
+            if (posY + 320 > window.innerHeight) {
+                posY = event.clientY - 330;
+            }
+
+            popup.style.left = posX + 'px';
+            popup.style.top = posY + 'px';
+        }
+
+        function hidePreview() {
+            popup.style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
